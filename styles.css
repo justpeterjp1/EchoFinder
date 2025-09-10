@@ -1,0 +1,351 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+@font-face {
+    font-family: 'MyCustomFont';
+    src: url('./assets/MyCustomFont.woff2') format('woff2'),
+         url('./assets/MyCustomFont.woff') format('woff'),
+         url('./assets/MyCustomFont.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+body {
+     font-family: 'MyCustomFont', Arial, sans-serif;
+}
+
+/* Header styling */
+header {
+    background-color: rgba(220, 221, 220, 0.95); /* Slight opacity */
+    color: white;
+    padding: 10px 0;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    position: fixed; /* Changed from sticky to fixed */
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    transition: background-color 0.3s;
+    margin-bottom: 2rem;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    max-width: 1200px;
+    max-height: fit-content;
+    margin: 0;
+    position: relative;
+
+}
+
+header .logo {
+    display: flex;
+    align-items: center;
+    padding: 5px 10px;
+    gap: 10px;
+    font-size: 24px;
+    color: #333;
+}
+header .logo i {
+    color: #484545;
+}
+header .logo h2 {
+    font-size: 24px;
+    color: #333;
+}
+
+header .history button {
+    background-color: #484545;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+}
+/* still requires a correction */
+header .history button:hover {
+    background-color: #0056b3;
+}
+
+#historyList {
+  position: absolute;
+  top: 60px; /* Adjust based on your header height */
+  right: 20px;
+  z-index: 9999; /* Make sure it sits above all other elements */
+  background-color: #b4b1b1;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+  padding: 10px;
+  width: 250px;
+  max-height: 300px;
+  overflow-y: auto;
+  display: none;
+}
+
+#historyList li {
+  padding: 8px 12px;
+  border-bottom: 1px solid #eee;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+#historyList, .search-toggle li:hover {
+  background-color: #7b7a7a;
+}
+/* Main content styling */
+main {
+    padding: 24px;
+    max-width: 1200px;
+    margin: 30px auto;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+.main-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px;
+    text-align: center;
+}
+main h1 {
+    font-size: 48px;
+    margin-bottom: 10px;
+    color: #333;
+    text-align: center;
+}
+main h2 {
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    max-width: 50%;
+    margin-left: auto;
+    margin-right: auto;
+    color: #666;
+    text-align: center;
+}
+/* somethins is wrong */
+main .search-bar {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+    width: 92%;
+}
+main .search-bar input {
+    width: 70%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px 0 0 4px;
+    font-size: 16px;
+}
+main .search-bar button {
+    padding: 10px 20px;
+    border: none;
+    background-color: #484545;
+    color: white;
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+    font-size: 16px;
+}
+main .search-bar button i {
+    font-size: 16px;
+}
+main .search-bar button:hover {
+    background-color: #0056b3;
+}
+/* Toggle button styling */
+.search-toggle {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10vh;
+}
+
+.search-toggle button {
+  padding: 10px 20px;
+  border: none;
+  background-color: #eee;
+  cursor: pointer;
+  border-radius: 5px;
+  font-size: 16px;
+  transition: background-color 0.3s ease;
+}
+
+.search-toggle button.active {
+  background-color: #484545;
+  color: white;
+}
+.search-toggle li:hover {
+  background-color: #007bff;
+}
+/* Suggestions box styling */
+.suggestions-box {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 70%;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    border-top: none;
+    border-radius: 0 0 4px 4px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    max-height: 200px;
+    overflow-y: auto;
+}
+.suggestions-box .suggestion-item {
+    padding: 10px;
+    cursor: pointer;
+}
+.suggestions-box .suggestion-item:hover {
+    background-color: #f1f1f1;
+}
+
+/* Loader */
+#loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  font-size: 16px;
+  color: #333;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid #ccc;
+  border-top: 5px solid #007bff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite, pulse 1.5s ease-in-out infinite;
+  margin-bottom: 12px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Results area styling */
+.results {
+    margin-top: 100px;
+    padding: 7.5rem;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 5%;
+}
+.results h3 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: #333;
+    text-align: center;
+}
+.results .result-item {
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+}
+.results .result-item:last-child {
+    border-bottom: none;
+}
+.results .result-item h4 {
+    font-size: 18px;
+    margin-bottom: 5px;
+    color: #555;
+}
+.results .result-item p {
+    font-size: 14px;
+    color: #777;
+}   
+.results .result-item:hover {
+    background-color: #f1f1f1;  
+    cursor: pointer;     
+}
+.results .result-item i {
+    margin-right: 8px;
+    padding: 0.25rem;
+    color: #484545;
+}
+.results .result-item a {
+    text-decoration: none;
+    color: inherit;
+}
+.results .no-results {
+    text-align: center;
+    color: #999;
+    font-size: 16px;
+    margin-top: 20px;
+}
+/* Footer styling */
+footer {
+    background-color: #dcdddc;
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+    position: fixed;
+    margin: 10px;
+    bottom: 0;
+    width: 100%;
+    box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.1);
+}
+footer p {
+    margin: 0;
+    font-size: 14px;
+    color: #333;
+}
+/* Responsive design */
+@media (max-width: 768px) {
+    main h1 {
+        font-size: 24px;
+    }
+    main h2 {
+        font-size: 14px;
+        max-width: 90%;
+    }
+    main .search-bar input {
+        width: 60%;
+    }
+    .results {
+        padding: 20px;
+    }
+}

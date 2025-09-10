@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EchoFinder</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="mobile.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Header section with Logo, App name and History button -->
+    <section>
+        <header>
+            <div class="header-container">
+                <div class="logo">
+                    <i class="fa-solid fa-circle-play"></i>
+                   <span><h2>EchoFinder</h2></span>
+                </div>
+                <div class="history">
+                    <button id="historyButton">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    History</button>
+                    <ul id="historyList"></ul>
+
+                </div>
+            </div>
+        </header>
+    </section>
+    <!-- Main section with Search bar and Results area -->
+    <section>
+        <main class="main-content">
+            <div class="search-toggle">
+                 <button id="audioBtn" class="active">🎵 Audio Search</button>
+                <button id="movieBtn">🎬 Movie / TV shows </button>
+            </div>
+            <div>
+                <h1>Find What You're Looking For</h1>
+            <h2>Search for audio content, identify movies and TV shows from quotes,
+                 or find subtitle snippets. Your all-in-one discovery platform for media and sounds.</h2>
+            </div>
+            
+            <div class="search-bar">
+                <input class="search-input" type="text" placeholder="Search for Sounds, movies, movie quotes or subtitle snippets...">
+                <button class="search-button"><i class="fa-solid fa-magnifying-glass"></i></button>
+                <div id="suggestions" class="suggestions-box" style="display: none;"></div>
+            </div>
+
+    
+            <div class="results">
+                <h3>Is this what you're looking for?</h3>
+                <div id="loader" style="display: none;">
+            <div class="spinner" style="display: inherit;"></div>
+          <p>Loading...</p>
+        </div>
+     </div>
+        </main>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 EchoFinder. Discover the content that inspires you</p>
+    </footer>
+    <script src="app.js"></script>
+</body>
+</html>
